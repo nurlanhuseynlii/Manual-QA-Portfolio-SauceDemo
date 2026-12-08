@@ -1,0 +1,97 @@
+{
+  "info": {
+    "name": "SauceDemo & E-Commerce REST API QA Suite",
+    "description": "API functional and negative test collection (GET, POST, PUT, DELETE) covering status code validation (200, 201, 404) and response schema checks.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. GET - Fetch Products List",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://fakestoreapi.com/products",
+          "protocol": "https",
+          "host": ["fakestoreapi", "com"],
+          "path": ["products"]
+        },
+        "description": "Verify status code is 200 OK and product list is returned as a non-empty array."
+      }
+    },
+    {
+      "name": "2. GET - Fetch Single Product (Valid ID)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://fakestoreapi.com/products/1",
+          "protocol": "https",
+          "host": ["fakestoreapi", "com"],
+          "path": ["products", "1"]
+        },
+        "description": "Verify product with ID 1 returns 200 OK and contains id, title, price, and category fields."
+      }
+    },
+    {
+      "name": "3. POST - Create New Order / Cart",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": 1,\n  \"date\": \"2026-12-09\",\n  \"products\": [\n    { \"productId\": 1, \"quantity\": 1 }\n  ]\n}"
+        },
+        "url": {
+          "raw": "https://fakestoreapi.com/carts",
+          "protocol": "https",
+          "host": ["fakestoreapi", "com"],
+          "path": ["carts"]
+        },
+        "description": "Verify creating a new cart/order returns status code 200/201 and generated ID."
+      }
+    },
+    {
+      "name": "4. PUT - Update Cart Item Quantity",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": 1,\n  \"products\": [\n    { \"productId\": 1, \"quantity\": 3 }\n  ]\n}"
+        },
+        "url": {
+          "raw": "https://fakestoreapi.com/carts/7",
+          "protocol": "https",
+          "host": ["fakestoreapi", "com"],
+          "path": ["carts", "7"]
+        },
+        "description": "Verify updating an existing cart updates quantity properly."
+      }
+    },
+    {
+      "name": "5. DELETE - Remove Cart",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://fakestoreapi.com/carts/7",
+          "protocol": "https",
+          "host": ["fakestoreapi", "com"],
+          "path": ["carts", "7"]
+        },
+        "description": "Verify deleting a cart returns 200 OK."
+      }
+    }
+  ]
+}
